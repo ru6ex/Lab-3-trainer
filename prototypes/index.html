@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><title>Макеты тренажёра</title>
+<style>
+body{font:16px Arial}section{display:inline-block;vertical-align:top;margin:10px;padding:12px;background:#eee;border:1px solid gray;width:490px;text-align:center}
+nav{text-align:left}aside{position:absolute;background:white;border:1px solid gray;padding:10px;text-align:left;line-height:2}
+article{background:white;border:1px solid #999;padding:12px;text-align:left;margin:12px}button{padding:5px 16px}
+</style>
+<h1>Клавиатурный тренажёр</h1>
+<script>
+for(const [state,t,input,stats] of [
+["Перед стартом",60,"","0 зн/мин　 Ошибки: 0　 Точность: —"],
+["Во время набора",50,"За окном идёт снег","102 зн/мин　 Ошибки: 1　 Точность: 94%"],
+["Настройки",60,"","0 зн/мин　 Ошибки: 0　 Точность: —"],
+["Итоги",0,"","120 зн/мин　 Ошибки: 5　 Точность: 96%"],
+["Справка",60,"","0 зн/мин　 Ошибки: 0　 Точность: —"]]){
+document.write("<section><nav>Файл　 Настройки　 Справка</nav>"+
+(state=="Настройки"?"<aside>Русский / Английский<br>Время → 30 / 60 / 90 с<br>Размер окна → малое / среднее / большое</aside>":"")+
+(state=="Справка"?"<aside>Набирайте текст и нажимайте Enter.<br><button>ОК</button></aside>":"")+
+"<h3>"+state+"</h3>Осталось: "+t+" с　 Рекорд: 120 зн/мин<article>За окном идет снег.</article><article>"+(input||"Введите текст")+"</article>"+stats+"<p><button>Начать</button> <button>Заново</button></p></section>")
+}
+</script></html>
